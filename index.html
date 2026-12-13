@@ -216,13 +216,12 @@ fieldset{border:0;margin:0 0 1.1rem;padding:0}
     var data = {
       navn: navn, email: mail, telefon: $("tlf").value.trim(),
       antal: antal, gaester: $("gaester").value.trim(),
-      menu: document.querySelector("input[name=menu]:checked").value,
       allergi: $("allergi").value.trim()
     };
     // TODO: send `data` til jeres backend / formularservice her (fx fetch POST)
 
     var dl = $("resume"); dl.textContent = "";
-    [["Navn",data.navn],["E-mail",data.email],["Gæster",data.antal],["Menu",data.menu],["Hensyn",data.allergi||"Ingen"]]
+    [["Navn",data.navn],["E-mail",data.email],["Gæster",data.antal],["Hensyn",data.allergi||"Ingen"]]
       .forEach(function(r){
         var dt = document.createElement("dt"), dd = document.createElement("dd");
         dt.textContent = r[0]; dd.textContent = r[1]; dl.append(dt, dd);
