@@ -61,7 +61,7 @@
     var knap = document.querySelector(".cta");
     knap.disabled = true; knap.textContent = "Sender …";
 
-    fetch(FORMSPREE_URL, {
+    fetch("https://formspree.io/f/xgaykzbv", {
       method: "POST",
       headers: {"Content-Type": "application/json", "Accept": "application/json"},
       body: JSON.stringify(data)
