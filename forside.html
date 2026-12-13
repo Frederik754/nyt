@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Nytårsaften – tilmelding</title>
+<meta name="claude:search" content="Tilmeldingsside til en nytårsfest på dansk. Man ser en nedtælling til midnat og udfylder en formular med navn, kontaktoplysninger, antal gæster, menu og allergier. Mørkeblåt, festligt udtryk. Minder om en event-tilmelding eller RSVP-side.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F0F1FF; --surface:#FFFFFF; --text:#141B4D; --muted:#4F5688;
+  --line:#C9CCEE; --accent:#E5365F; --accent-text:#FFFFFF; --gold:#9A6B00;
+  --focus:#2B3BFF; --ok:#16794C;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#10163F; --surface:#1A2257; --text:#F0F1FF; --muted:#A9AEDB;
+    --line:#333D82; --accent:#FF5C80; --accent-text:#10163F; --gold:#F2D48A;
+    --focus:#9FB0FF; --ok:#7BE0AB;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#10163F; --surface:#1A2257; --text:#F0F1FF; --muted:#A9AEDB;
+  --line:#333D82; --accent:#FF5C80; --accent-text:#10163F; --gold:#F2D48A;
+  --focus:#9FB0FF; --ok:#7BE0AB;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.55 var(--body)}
+.wrap{max-width:68rem;margin:0 auto;padding:2.5rem 1.25rem 4rem;display:grid;gap:2.5rem;grid-template-columns:1fr}
+@media(min-width:56rem){.wrap{grid-template-columns:1fr 1fr;gap:4rem;align-items:start;padding-top:4rem}}
+
+/* Hero */
+h1{font:800 clamp(2.75rem,8vw,5.5rem)/.95 var(--display);letter-spacing:-.03em;margin:0 0 1rem}
+.lead{color:var(--muted);max-width:30rem;margin:0 0 2rem}
+.clock{display:flex;gap:.75rem;flex-wrap:wrap;margin:0 0 2rem}
+.clock div{min-width:4.75rem;padding:.75rem 1rem;border:2px solid var(--line);border-radius:.5rem;background:var(--surface);text-align:center}
+.clock b{display:block;font:800 2.25rem/1 var(--display);font-variant-numeric:tabular-nums}
+.clock span{font-size:.875rem;color:var(--muted)}
+.facts{margin:0;padding:0;list-style:none;display:grid;gap:.5rem}
+.facts li{display:flex;gap:.75rem}
+.facts strong{min-width:4.5rem;color:var(--gold)}
+
+/* Form */
+form,.done{background:var(--surface);border:2px solid var(--line);border-radius:.75rem;padding:1.5rem}
+h2{font:800 1.75rem/1.1 var(--display);margin:0 0 1.25rem}
+.field{margin-bottom:1.1rem}
+label,legend{display:block;font-weight:600;margin-bottom:.35rem;padding:0}
+.hint{font-weight:400;color:var(--muted);font-size:.9375rem}
+input[type=text],input[type=email],input[type=tel],textarea{
+  width:100%;font:inherit;color:inherit;background:var(--bg);
+  border:2px solid var(--line);border-radius:.4rem;padding:.65rem .8rem}
+textarea{min-height:5.5rem;resize:vertical}
+:is(input,textarea,button,select):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.row{display:grid;gap:1rem}
+@media(min-width:34rem){.row{grid-template-columns:1fr 1fr}}
+fieldset{border:0;margin:0 0 1.1rem;padding:0}
+.opts{display:grid;gap:.5rem}
+.opt{display:flex;gap:.6rem;align-items:center;padding:.6rem .8rem;border:2px solid var(--line);border-radius:.4rem;background:var(--bg);cursor:pointer;font-weight:400;margin:0}
+.opt:has(input:checked){border-color:var(--accent)}
+.opt input{accent-color:var(--accent);width:1.1rem;height:1.1rem;margin:0}
+.stepper{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:.4rem;overflow:hidden}
+.stepper button{width:3rem;height:3rem;border:0;background:var(--bg);color:inherit;font:600 1.5rem var(--body);cursor:pointer}
+.stepper output{min-width:3rem;text-align:center;font:800 1.25rem var(--display)}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
+.check input{margin-top:.3rem;accent-color:var(--accent);width:1.1rem;height:1.1rem}
+.err{color:var(--accent);font-size:.9375rem;margin:.3rem 0 0;min-height:0}
+@media(prefers-color-scheme:light){.err{color:#B3153C}}
+:root[data-theme="light"] .err{color:#B3153C}
+.cta{width:100%;margin-top:.5rem;padding:1rem;border:0;border-radius:.4rem;background:var(--accent);color:var(--accent-text);font:800 1.125rem var(--display);cursor:pointer}
+.cta:hover{filter:brightness(1.08)}
+.done[hidden]{display:none}
+.done dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1rem;margin:1rem 0 1.5rem}
+.done dt{color:var(--muted)}.done dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.link{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+@media(prefers-reduced-motion:no-preference){.clock b{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<
+<main class="wrap">
+  <section>
+    <h1>Nytårsaften hos os</h1>
+    <p class="lead">Vi ringer det nye år ind sammen. Giv os besked, så vi ved, hvor mange der skal have mad og champagne ved midnat.</p>
+
+    <div class="clock" role="timer" aria-label="Tid til midnat">
+      <div><b id="d">–</b><span>dage</span></div>
+      <div><b id="h">–</b><span>timer</span></div>
+      <div><b id="m">–</b><span>min</span></div>
+      <div><b id="s">–</b><span>sek</span></div>
+    </div>
+
+    <!-- Ret detaljerne her -->
+    <ul class="facts">
+      <li><strong>Hvornår</strong><span>31. december, fra kl. 18.00</span></li>
+      <li><strong>Hvor</strong><span>Adresse eller lokale indsættes her</span></li>
+      <li><strong>Pris</strong><span>Pris pr. person indsættes her</span></li>
+      <li><strong>Frist</strong><span>Tilmelding senest 20. december</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <form id="form" novalidate>
+      <h2>Tilmelding</h2>
+
+      <div class="field">
+        <label for="navn">Navn</label>
+        <input id="navn" name="navn" type="text" autocomplete="name" required>
+        <p class="err" id="e-navn"></p>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <p class="err" id="e-email"></p>
+        </div>
+        <div class="field">
+          <label for="tlf">Telefon <span class="hint">(valgfrit)</span></label>
+          <input id="tlf" name="tlf" type="tel" autocomplete="tel">
+        </div>
+      </div>
+
+      <div class="field">
+        <label id="gl">Antal gæster, dig selv medregnet</label>
+        <div class="stepper" role="group" aria-labelledby="gl">
+          <button type="button" id="minus" aria-label="Færre gæster">−</button>
+          <output id="antal" aria-live="polite">1</output>
+          <button type="button" id="plus" aria-label="Flere gæster">+</button>
+        </div>
+      </div>
+
+      <div class="field" id="navneFelt" hidden>
+        <label for="gaester">Navne på dem, du tager med</label>
+        <textarea id="gaester" name="gaester"></textarea>
+      </div>
+
+      <fieldset>
+        <legend>Menu</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="menu" value="Kød" checked> Kød</label>
+          <label class="opt"><input type="radio" name="menu" value="Fisk"> Fisk</label>
+          <label class="opt"><input type="radio" name="menu" value="Vegetar"> Vegetar</label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="allergi">Allergier eller særlige hensyn <span class="hint">(valgfrit)</span></label>
+        <textarea id="allergi" name="allergi"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="check"><input type="checkbox" id="samtykke"> <span>Jeg accepterer, at mine oplysninger bruges til planlægningen af arrangementet.</span></label>
+        <p class="err" id="e-samtykke"></p>
+      </div>
+
+      <button class="cta" type="submit">Send tilmelding</button>
+    </form>
+
+    <div class="done" id="done" hidden tabindex="-1">
+      <h2>Tak, vi har din tilmelding</h2>
+      <dl id="resume"></dl>
+      <button class="link" type="button" id="igen">Tilmeld en anden</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+
+  // Nedtælling til midnat (1. januar kl. 00.00, lokal tid)
+  var now = new Date();
+  var target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+  function tick(){
+    var diff = Math.max(0, target - new Date());
+    var p = function(n){return String(n).padStart(2,"0")};
+    $("d").textContent = Math.floor(diff/864e5);
+    $("h").textContent = p(Math.floor(diff/36e5)%24);
+    $("m").textContent = p(Math.floor(diff/6e4)%60);
+    $("s").textContent = p(Math.floor(diff/1e3)%60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Antal gæster
+  var antal = 1;
+  function setAntal(n){
+    antal = Math.min(10, Math.max(1, n));
+    $("antal").textContent = antal;
+    $("navneFelt").hidden = antal < 2;
+  }
+  $("minus").onclick = function(){setAntal(antal-1)};
+  $("plus").onclick = function(){setAntal(antal+1)};
+
+  // Validering og bekræftelse
+  function fejl(id, tekst){ $(id).textContent = tekst; return !tekst; }
+  $("form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var navn = $("navn").value.trim(), mail = $("email").value.trim();
+    var ok = true;
+    ok = fejl("e-navn", navn ? "" : "Skriv dit navn.") && ok;
+    ok = fejl("e-email", /^\S+@\S+\.\S+$/.test(mail) ? "" : "Skriv en gyldig e-mailadresse.") && ok;
+    ok = fejl("e-samtykke", $("samtykke").checked ? "" : "Du skal acceptere for at kunne tilmelde dig.") && ok;
+    if(!ok){ var f = document.querySelector(".err:not(:empty)"); if(f) f.previousElementSibling.focus && f.previousElementSibling.focus(); return; }
+
+    var data = {
+      navn: navn, email: mail, telefon: $("tlf").value.trim(),
+      antal: antal, gaester: $("gaester").value.trim(),
+      menu: document.querySelector("input[name=menu]:checked").value,
+      allergi: $("allergi").value.trim()
+    };
+    // TODO: send `data` til jeres backend / formularservice her (fx fetch POST)
+
+    var dl = $("resume"); dl.textContent = "";
+    [["Navn",data.navn],["E-mail",data.email],["Gæster",data.antal],["Menu",data.menu],["Hensyn",data.allergi||"Ingen"]]
+      .forEach(function(r){
+        var dt = document.createElement("dt"), dd = document.createElement("dd");
+        dt.textContent = r[0]; dd.textContent = r[1]; dl.append(dt, dd);
+      });
+    $("form").hidden = true; $("done").hidden = false; $("done").focus();
+  });
+
+  $("igen").onclick = function(){
+    $("form").reset(); setAntal(1);
+    $("done").hidden = true; $("form").hidden = false; $("navn").focus();
+  };
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+
