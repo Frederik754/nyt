@@ -1,4 +1,4 @@
-(function(){
+function hele_koden(){
   var $ = function(id){return document.getElementById(id)};
   var FORMSPREE_URL = "https://formspree.io/f/xgaykzbv";
 
@@ -79,4 +79,7 @@
     $("form").reset(); setAntal(1);
     $("done").hidden = true; $("form").hidden = false; $("navn").focus();
   };
-})();
+}
+
+
+
