@@ -82,7 +82,7 @@ function hele_koden(){
 
     var raekker = [
       ["Navn", data.navn],
-      ["E-mail", data.email],
+      ["Telefon", data.telefon],
       ["Gæster", data.antal]
     ];
     if (data.antal > 1 && data.gaester) {
@@ -107,12 +107,13 @@ function hele_koden(){
   $("form").addEventListener("submit", function(e){
     e.preventDefault();
     var navn = $("navn").value.trim();
-    var mail = $("email").value.trim();
+    var tlf = $("tlf").value.trim();
+    var tlfTal = tlf.replace(/\D/g, "");
     var ansvar = ansvarSelect.value;
     var ok = true;
 
     ok = fejl("e-navn", navn ? "" : "Skriv dit navn.") && ok;
-    ok = fejl("e-email", /^\S+@\S+\.\S+$/.test(mail) ? "" : "Skriv en gyldig e-mailadresse.") && ok;
+    ok = fejl("e-tlf", tlfTal.length >= 8 ? "" : "Skriv et gyldigt telefonnummer.") && ok;
     ok = fejl("e-ansvar", ansvar ? "" : "Vælg venligst en ansvarspost.") && ok;
     ok = fejl("e-samtykke", $("samtykke").checked ? "" : "Du skal acceptere for at kunne tilmelde dig.") && ok;
 
@@ -126,8 +127,7 @@ function hele_koden(){
 
     var data = {
       navn: navn,
-      email: mail,
-      telefon: $("tlf").value.trim(),
+      telefon: tlf,
       antal: antal,
       gaester: antal > 1 ? $("gaester").value.trim() : "",
       ansvar: ansvar,
@@ -159,7 +159,7 @@ function hele_koden(){
       visBekraeftelse(data);
     })
     .catch(function(){
-      fejl("e-email", "Det lykkedes ikke at sende. Prøv igen om lidt.");
+      fejl("e-ansvar", "Det lykkedes ikke at sende. Prøv igen om lidt.");
     })
     .finally(function(){
       knap.disabled = false;

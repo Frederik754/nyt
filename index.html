@@ -69,13 +69,11 @@ h2{font:800 1.75rem/1.1 var(--display);margin:0 0 1.25rem}
 .field{margin-bottom:1.1rem}
 label,legend{display:block;font-weight:600;margin-bottom:.35rem;padding:0}
 .hint{font-weight:400;color:var(--muted);font-size:.9375rem}
-input[type=text],input[type=email],input[type=tel],textarea,select{
+input[type=text],input[type=tel],textarea,select{
   width:100%;font:inherit;color:inherit;background:var(--bg);
   border:2px solid var(--line);border-radius:.4rem;padding:.65rem .8rem}
 textarea{min-height:5.5rem;resize:vertical}
 :is(input,textarea,button,select):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.row{display:grid;gap:1rem}
-@media(min-width:34rem){.row{grid-template-columns:1fr 1fr}}
 .stepper{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:.4rem;overflow:hidden}
 .stepper button{width:3rem;height:3rem;border:0;background:var(--bg);color:inherit;font:600 1.5rem var(--body);cursor:pointer}
 .stepper output{min-width:3rem;text-align:center;font:800 1.25rem var(--display)}
@@ -140,17 +138,10 @@ textarea{min-height:5.5rem;resize:vertical}
         <p class="err" id="e-navn"></p>
       </div>
 
-      <div class="row">
-        <div class="field">
-          <label for="email">E-mail</label>
-          <input id="email" name="email" type="email" autocomplete="email" required>
-          <p class="err" id="e-email"></p>
-        </div>
-        <div class="field">
-          <label for="tlf">Telefon</label>
-          <input id="tlf" name="tlf" type="tel" autocomplete="tel" required>
-          <p class="err" id="e-tlf"></p>
-        </div>
+      <div class="field">
+        <label for="tlf">Telefon</label>
+        <input id="tlf" name="tlf" type="tel" autocomplete="tel" required>
+        <p class="err" id="e-tlf"></p>
       </div>
 
       <div class="field">
