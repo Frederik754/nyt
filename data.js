@@ -1,6 +1,6 @@
 function hele_koden(){
   var $ = function(id){ return document.getElementById(id); };
-  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbycvfqzKgnt9nr1VQp9caRiqbal0XyMGrYZDmkNV9m8XFP9PxexFVEMDJr-oGIIRlKL/exec";
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlAh-8uyynLjqpmy57CTyUrD0p4Nk8feCvk1uYsyM5yx9KarW4UUtSu7bhZVagi5AI/exec";
   var FAELLES_POST = "Ingen præference (overrask mig)";
 
   // Nedtælling til midnat (1. januar kl. 00.00, lokal tid)
