@@ -1,6 +1,7 @@
 function hele_koden(){
   var $ = function(id){ return document.getElementById(id); };
   var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbycvfqzKgnt9nr1VQp9caRiqbal0XyMGrYZDmkNV9m8XFP9PxexFVEMDJr-oGIIRlKL/exec";
+  var FAELLES_POST = "Ingen præference (overrask mig)";
 
   // Nedtælling til midnat (1. januar kl. 00.00, lokal tid)
   var now = new Date();
@@ -15,6 +16,46 @@ function hele_koden(){
   }
   tick();
   setInterval(tick, 1000);
+
+  // Gem original tekst på hver option i ansvarspost-dropdown
+  var ansvarSelect = $("ansvar");
+  Array.prototype.forEach.call(ansvarSelect.options, function(opt){
+    if (opt.value) {
+      opt.dataset.baseText = opt.textContent;
+    }
+  });
+
+  function markerOptagnePoster(takenList){
+    var takenSet = {};
+    (takenList || []).forEach(function(item){
+      takenSet[item] = true;
+    });
+
+    Array.prototype.forEach.call(ansvarSelect.options, function(opt){
+      if (!opt.value || opt.value === FAELLES_POST) return;
+      var erOptaget = !!takenSet[opt.value];
+      opt.disabled = erOptaget;
+      opt.textContent = erOptaget ? (opt.dataset.baseText + " (optaget)") : opt.dataset.baseText;
+      if (erOptaget && ansvarSelect.value === opt.value) {
+        ansvarSelect.value = "";
+      }
+    });
+  }
+
+  function hentOptagnePoster(){
+    fetch(SCRIPT_URL)
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(res){
+        if (res && res.status === "ok" && Array.isArray(res.taken)) {
+          markerOptagnePoster(res.taken);
+        }
+      })
+      .catch(function(){
+        // Ignorer fejl ved hentning – doPost tjekker stadig ved afsendelse
+      });
+  }
+
+  hentOptagnePoster();
 
   // Antal gæster
   var antal = 1;
@@ -65,7 +106,7 @@ function hele_koden(){
     e.preventDefault();
     var navn = $("navn").value.trim();
     var mail = $("email").value.trim();
-    var ansvar = $("ansvar").value;
+    var ansvar = ansvarSelect.value;
     var ok = true;
 
     ok = fejl("e-navn", navn ? "" : "Skriv dit navn.") && ok;
@@ -107,6 +148,11 @@ function hele_koden(){
       return r.json();
     })
     .then(function(res){
+      if (res.status === "taken") {
+        fejl("e-ansvar", "Den ansvarspost er netop valgt af en anden. Vælg en anden post.");
+        hentOptagnePoster();
+        return;
+      }
       if (res.status !== "ok") throw new Error(res.message || "Script-fejl");
       visBekraeftelse(data);
     })
@@ -122,6 +168,7 @@ function hele_koden(){
   $("igen").onclick = function(){
     $("form").reset();
     setAntal(1);
+    hentOptagnePoster();
     $("done").hidden = true;
     $("form").hidden = false;
     $("navn").focus();
