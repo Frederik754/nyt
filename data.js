@@ -1,6 +1,6 @@
 function hele_koden(){
   var $ = function(id){ return document.getElementById(id); };
-  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlAh-8uyynLjqpmy57CTyUrD0p4Nk8feCvk1uYsyM5yx9KarW4UUtSu7bhZVagi5AI/exec";
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw8SgMPewAVL0OA6Hm9B8pMjTVi3SUJQ2F32lgE4xYQdFrUlzgQSX6fVJC-oIJHSW76/exec";
   var FAELLES_POST = "Ingen præference (overrask mig)";
 
   // Nedtælling til midnat (1. januar kl. 00.00, lokal tid)
@@ -56,6 +56,8 @@ function hele_koden(){
   }
 
   hentOptagnePoster();
+  ansvarSelect.addEventListener("focus", hentOptagnePoster);
+  ansvarSelect.addEventListener("mousedown", hentOptagnePoster);
 
   // Antal gæster
   var antal = 1;
