@@ -1,6 +1,6 @@
 function hele_koden(){
   var $ = function(id){ return document.getElementById(id); };
-  var FORMSPREE_URL = "https://formspree.io/f/xgaykzbv";
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbycvfqzKgnt9nr1VQp9caRiqbal0XyMGrYZDmkNV9m8XFP9PxexFVEMDJr-oGIIRlKL/exec";
 
   // Nedtælling til midnat (1. januar kl. 00.00, lokal tid)
   var now = new Date();
@@ -37,17 +37,18 @@ function hele_koden(){
     var dl = $("resume");
     dl.textContent = "";
 
-    var rækker = [
+    var raekker = [
       ["Navn", data.navn],
       ["E-mail", data.email],
       ["Gæster", data.antal]
     ];
     if (data.antal > 1 && data.gaester) {
-      rækker.push(["Medgæster", data.gaester]);
+      raekker.push(["Medgæster", data.gaester]);
     }
-    rækker.push(["Hensyn", data.allergi || "Ingen"]);
+    raekker.push(["Ansvarspost", data.ansvar]);
+    raekker.push(["Hensyn", data.allergi || "Ingen"]);
 
-    rækker.forEach(function(r){
+    raekker.forEach(function(r){
       var dt = document.createElement("dt");
       var dd = document.createElement("dd");
       dt.textContent = r[0];
@@ -64,10 +65,12 @@ function hele_koden(){
     e.preventDefault();
     var navn = $("navn").value.trim();
     var mail = $("email").value.trim();
+    var ansvar = $("ansvar").value;
     var ok = true;
 
     ok = fejl("e-navn", navn ? "" : "Skriv dit navn.") && ok;
     ok = fejl("e-email", /^\S+@\S+\.\S+$/.test(mail) ? "" : "Skriv en gyldig e-mailadresse.") && ok;
+    ok = fejl("e-ansvar", ansvar ? "" : "Vælg venligst en ansvarspost.") && ok;
     ok = fejl("e-samtykke", $("samtykke").checked ? "" : "Du skal acceptere for at kunne tilmelde dig.") && ok;
 
     if (!ok) {
@@ -84,6 +87,7 @@ function hele_koden(){
       telefon: $("tlf").value.trim(),
       antal: antal,
       gaester: antal > 1 ? $("gaester").value.trim() : "",
+      ansvar: ansvar,
       allergi: $("allergi").value.trim()
     };
 
@@ -91,16 +95,19 @@ function hele_koden(){
     knap.disabled = true;
     knap.textContent = "Sender …";
 
-    fetch(FORMSPREE_URL, {
+    fetch(SCRIPT_URL, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
+        "Content-Type": "text/plain;charset=utf-8"
       },
       body: JSON.stringify(data)
     })
     .then(function(r){
       if (!r.ok) throw new Error("Afsendelse fejlede");
+      return r.json();
+    })
+    .then(function(res){
+      if (res.status !== "ok") throw new Error(res.message || "Script-fejl");
       visBekraeftelse(data);
     })
     .catch(function(){
